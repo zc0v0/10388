@@ -232,15 +232,15 @@ public class GameUI {
         
         Label titleLabel = new Label("游戏日志");
         titleLabel.setFont(Font.font("Microsoft YaHei", FontWeight.BOLD, 16));
-        titleLabel.setTextFill(Color.web("#0f3460"));
+        titleLabel.setTextFill(Color.WHITE);
         
         gameLogArea = new TextArea();
         gameLogArea.setEditable(false);
         gameLogArea.setWrapText(true);
         gameLogArea.setPrefHeight(600);
         gameLogArea.setStyle(
-            "-fx-background-color: #0a0a1a;" +
-            "-fx-text-fill: #ffffff;" +
+            "-fx-background-color: #f8f9fa;" +
+            "-fx-text-fill: #1a1a1a;" +
             "-fx-font-family: 'Microsoft YaHei';" +
             "-fx-font-size: 13px;"
         );
@@ -729,9 +729,124 @@ public class GameUI {
      * 显示游戏说明
      */
     private void showHelp() {
-        MainMenuUI mainMenu = new MainMenuUI();
-        // 这里简单调用主菜单的帮助显示
-        // 实际项目中可以提取帮助显示到单独的类
+        // 创建帮助窗口
+        Stage helpStage = new Stage();
+        helpStage.setTitle("游戏说明");
+        
+        VBox helpBox = new VBox(20);
+        helpBox.setAlignment(Pos.TOP_CENTER);
+        helpBox.setPadding(new Insets(30, 30, 30, 30));
+        helpBox.setBackground(new Background(new BackgroundFill(
+            Color.web("#1a1a2e"),
+            CornerRadii.EMPTY,
+            null
+        )));
+        
+        // 标题
+        Label titleLabel = new Label("游戏说明");
+        titleLabel.setFont(Font.font("Microsoft YaHei", FontWeight.BOLD, 28));
+        titleLabel.setTextFill(Color.web("#e94560"));
+        
+        // 游戏目标
+        Label goalTitle = new Label("【游戏目标】");
+        goalTitle.setFont(Font.font("Microsoft YaHei", FontWeight.BOLD, 18));
+        goalTitle.setTextFill(Color.web("#00d2ff"));
+        
+        Label goalText = new Label(
+            "在20回合内达成5000流量爆单！\n" +
+            "同时要避免被平台封店。"
+        );
+        goalText.setFont(Font.font("Microsoft YaHei", 14));
+        goalText.setTextFill(Color.web("#e8e8e8"));
+        
+        // 卡牌类型
+        Label cardTitle = new Label("【卡牌类型】");
+        cardTitle.setFont(Font.font("Microsoft YaHei", FontWeight.BOLD, 18));
+        cardTitle.setTextFill(Color.web("#00d2ff"));
+        
+        Label cardText = new Label(
+            "🔴 视觉营销素材 - 吸引用户点击\n" +
+            "🔵 SEO关键词 - 优化搜索排名\n" +
+            "🟢 A/B测试 - 探测趋势，降低风险\n" +
+            "🟣 极致主图 - 高风险高回报，快速截流\n" +
+            "🟠 直通车 - 付费获取流量\n" +
+            "🟡 直播带货 - 通过直播获取流量\n" +
+            "🔷 优惠券 - 提高转化率\n" +
+            "⬜ 粉丝运营 - 维护老客户\n" +
+            "🟨 能量恢复 - 0消耗，增加能量（可超过上限）"
+        );
+        cardText.setFont(Font.font("Microsoft YaHei", 14));
+        cardText.setTextFill(Color.web("#e8e8e8"));
+        
+        // 连招系统
+        Label comboTitle = new Label("【连招系统】");
+        comboTitle.setFont(Font.font("Microsoft YaHei", FontWeight.BOLD, 18));
+        comboTitle.setTextFill(Color.web("#00d2ff"));
+        
+        Label comboText = new Label(
+            "科学营销连招：A/B测试 + 营销手段 → 效果+50%，风险-30%\n" +
+            "暴力截流连招：极致主图 + 付费推广 → 流量+150%，风险+50%\n" +
+            "私域转化连招：优惠券 + 粉丝运营 → 转化率+100%\n" +
+            "全域营销连招：A/B测试 + SEO + 视觉营销 → 全面提升"
+        );
+        comboText.setFont(Font.font("Microsoft YaHei", 14));
+        comboText.setTextFill(Color.web("#e8e8e8"));
+        
+        // 能量系统说明
+        Label energyTitle = new Label("【能量系统】");
+        energyTitle.setFont(Font.font("Microsoft YaHei", FontWeight.BOLD, 18));
+        energyTitle.setTextFill(Color.web("#00d2ff"));
+        
+        Label energyText = new Label(
+            "初始能量上限：5点\n" +
+            "每回合自动恢复到上限（不低于当前值）\n" +
+            "能量恢复卡牌：0消耗，增加2-6点能量，可超过上限！"
+        );
+        energyText.setFont(Font.font("Microsoft YaHei", 14));
+        energyText.setTextFill(Color.web("#ffd700"));
+        
+        // 提示
+        Label tipTitle = new Label("【游戏提示】");
+        tipTitle.setFont(Font.font("Microsoft YaHei", FontWeight.BOLD, 18));
+        tipTitle.setTextFill(Color.web("#00d2ff"));
+        
+        Label tipText = new Label(
+            "1. 合理使用连招可以最大化收益\n" +
+            "2. 持续使用高风险卡牌会增加被平台惩罚的概率\n" +
+            "3. A/B测试可以帮助你探测平台趋势\n" +
+            "4. 能量恢复卡牌可以让你打出更多连招！\n" +
+            "5. 注意平衡风险和收益，在被封店和爆单之间寻找极限平衡！"
+        );
+        tipText.setFont(Font.font("Microsoft YaHei", 14));
+        tipText.setTextFill(Color.web("#e94560"));
+        
+        // 关闭按钮
+        Button closeButton = new Button("关闭");
+        closeButton.setFont(Font.font("Microsoft YaHei", 16));
+        closeButton.setPrefWidth(120);
+        closeButton.setPrefHeight(40);
+        closeButton.setStyle(
+            "-fx-background-color: #0f3460;" +
+            "-fx-background-radius: 20;" +
+            "-fx-text-fill: white;" +
+            "-fx-cursor: hand;"
+        );
+        closeButton.setOnAction(e -> helpStage.close());
+        
+        helpBox.getChildren().addAll(
+            titleLabel,
+            goalTitle, goalText,
+            cardTitle, cardText,
+            comboTitle, comboText,
+            energyTitle, energyText,
+            tipTitle, tipText,
+            closeButton
+        );
+        
+        Scene scene = new Scene(helpBox, 720, 720);
+        helpStage.setScene(scene);
+        helpStage.setResizable(false);
+        helpStage.show();
     }
     
     /**
