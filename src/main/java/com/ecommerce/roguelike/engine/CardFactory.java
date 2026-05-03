@@ -56,7 +56,7 @@ public class CardFactory {
         int baseFlowGain = 50 + quality * 20;
         int baseConversionBoost = 2 + quality;
         int baseRiskLevel = 10 + quality * 5;
-        int baseCost = 1 + quality;
+        int baseCost = 1 + quality / 2;
         
         int index = random.nextInt(names.length);
         Card card = new Card(
@@ -136,7 +136,7 @@ public class CardFactory {
         int baseFlowGain = 10 + quality * 10;
         int baseConversionBoost = 0;
         int baseRiskLevel = 0;
-        int baseCost = 2 + quality;
+        int baseCost = 1 + quality / 2;
         
         int index = random.nextInt(names.length);
         Card card = new Card(
@@ -176,7 +176,7 @@ public class CardFactory {
         int baseFlowGain = 150 + quality * 50;
         int baseConversionBoost = 3 + quality * 2;
         int baseRiskLevel = 40 + quality * 15;
-        int baseCost = 1 + quality;
+        int baseCost = 1 + quality / 2;
         
         int index = random.nextInt(names.length);
         Card card = new Card(
@@ -216,7 +216,7 @@ public class CardFactory {
         int baseFlowGain = 80 + quality * 30;
         int baseConversionBoost = 2 + quality;
         int baseRiskLevel = 5 + quality * 5;
-        int baseCost = 3 + quality;
+        int baseCost = 2 + quality / 2;
         
         int index = random.nextInt(names.length);
         Card card = new Card(
@@ -256,7 +256,7 @@ public class CardFactory {
         int baseFlowGain = 100 + quality * 40;
         int baseConversionBoost = 4 + quality;
         int baseRiskLevel = 15 + quality * 5;
-        int baseCost = 4 + quality;
+        int baseCost = 2 + quality / 2;
         
         int index = random.nextInt(names.length);
         Card card = new Card(
@@ -296,7 +296,7 @@ public class CardFactory {
         int baseFlowGain = 40 + quality * 20;
         int baseConversionBoost = 5 + quality * 2;
         int baseRiskLevel = 5 + quality * 3;
-        int baseCost = 2 + quality;
+        int baseCost = 1 + quality / 2;
         
         int index = random.nextInt(names.length);
         Card card = new Card(
@@ -336,7 +336,7 @@ public class CardFactory {
         int baseFlowGain = 30 + quality * 15;
         int baseConversionBoost = 3 + quality;
         int baseRiskLevel = 0;
-        int baseCost = 2 + quality;
+        int baseCost = 1 + quality / 2;
         
         int index = random.nextInt(names.length);
         Card card = new Card(
@@ -348,6 +348,43 @@ public class CardFactory {
             baseFlowGain,
             baseConversionBoost,
             baseRiskLevel
+        );
+        
+        return card;
+    }
+    
+    /**
+     * 生成能量恢复卡牌
+     * @param quality 质量等级（1-5）
+     * @return 卡牌对象
+     */
+    public Card createEnergyBoostCard(int quality) {
+        String[] names = {
+            "能量饮料", "时间管理", "高效运营",
+            "灵感爆发", "状态极佳", "黄金时段"
+        };
+        
+        String[] descriptions = {
+            "恢复能量，让你有更多操作空间",
+            "高效时间管理，增加可用能量",
+            "运营效率提升，获得额外能量",
+            "灵感突发，超额能量储备",
+            "状态极佳，可以打出更多卡牌",
+            "抓住黄金时段，能量翻倍"
+        };
+        
+        // 能量恢复：根据质量恢复2-6点能量，可以超过上限
+        int energyGain = 2 + quality;
+        int baseCost = 0; // 0消耗
+        
+        int index = random.nextInt(names.length);
+        Card card = new Card(
+            generateCardId(),
+            names[index],
+            descriptions[index],
+            CardType.ENERGY_BOOST,
+            baseCost,
+            energyGain
         );
         
         return card;
@@ -382,6 +419,8 @@ public class CardFactory {
                 return createCouponCard(quality);
             case FAN_OPERATION:
                 return createFanOperationCard(quality);
+            case ENERGY_BOOST:
+                return createEnergyBoostCard(quality);
             default:
                 return createVisualMarketingCard(quality);
         }
@@ -405,6 +444,8 @@ public class CardFactory {
         hand.add(createTrainCard(2));
         // 1张粉丝运营卡牌
         hand.add(createFanOperationCard(2));
+        // 1张能量恢复卡牌（0消耗，加能量）
+        hand.add(createEnergyBoostCard(2));
         
         return hand;
     }

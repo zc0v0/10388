@@ -53,5 +53,11 @@ public enum CardType {
      * 粉丝运营类型
      * 维护老客户，提高复购率
      */
-    FAN_OPERATION
+    FAN_OPERATION,
+    
+    /**
+     * 能量恢复类型
+     * 0消耗，恢复能量，可以超过上限
+     */
+    ENERGY_BOOST
 }

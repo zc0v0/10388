@@ -31,8 +31,8 @@ public class Player {
     public Player() {
         this.name = "电商运营新手";
         this.money = 10000;
-        this.energy = 3;
-        this.maxEnergy = 3;
+        this.energy = 5;
+        this.maxEnergy = 5;
         this.currentFlow = 100;
         this.totalFlow = 100;
         this.conversionRate = 5;
@@ -59,7 +59,10 @@ public class Player {
      */
     public void startNewRound() {
         currentRound++;
-        energy = maxEnergy;
+        // 能量恢复到maxEnergy，但如果超过maxEnergy则保持不变（允许通过能量卡牌超过上限）
+        if (energy < maxEnergy) {
+            energy = maxEnergy;
+        }
         
         // 风险暴露度每回合自然衰减
         riskExposure = Math.max(0, riskExposure - 5);

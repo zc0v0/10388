@@ -240,9 +240,9 @@ public class GameUI {
         gameLogArea.setPrefHeight(600);
         gameLogArea.setStyle(
             "-fx-background-color: #0a0a1a;" +
-            "-fx-text-fill: #dcdcdc;" +
+            "-fx-text-fill: #ffffff;" +
             "-fx-font-family: 'Microsoft YaHei';" +
-            "-fx-font-size: 12px;"
+            "-fx-font-size: 13px;"
         );
         
         rightBox.getChildren().addAll(titleLabel, gameLogArea);
@@ -339,7 +339,7 @@ public class GameUI {
         
         // 流量
         addStatusLabel(playerStatusBox, "当前流量", player.getCurrentFlow() + 
-            " (目标: " + gameEngine.getTargetFlow() + ")", "#3498db");
+            " (目标: " + gameEngine.getTargetFlow() + ")", "#00d2ff");
         
         // 进度条
         double flowProgress = (double) player.getCurrentFlow() / gameEngine.getTargetFlow();
@@ -347,7 +347,7 @@ public class GameUI {
         ProgressBar flowBar = new ProgressBar(flowProgress);
         flowBar.setPrefWidth(200);
         flowBar.setStyle(
-            "-fx-accent: " + (flowProgress >= 1 ? "#2ecc71" : "#3498db") + ";"
+            "-fx-accent: " + (flowProgress >= 1 ? "#2ecc71" : "#00d2ff") + ";"
         );
         playerStatusBox.getChildren().add(flowBar);
         
@@ -385,7 +385,7 @@ public class GameUI {
         // AI情绪（黑盒提示）
         Label aiMoodLabel = new Label("平台态度: " + aiAI.getAIMood());
         aiMoodLabel.setFont(Font.font("Microsoft YaHei", 12));
-        aiMoodLabel.setTextFill(Color.web("#dcdcdc"));
+        aiMoodLabel.setTextFill(Color.web("#e8e8e8"));
         aiMoodLabel.setWrapText(true);
         aiMoodLabel.setMaxWidth(200);
         platformStatusBox.getChildren().add(aiMoodLabel);
@@ -393,7 +393,7 @@ public class GameUI {
         // 热门关键词
         Label keywordsLabel = new Label("热门关键词:");
         keywordsLabel.setFont(Font.font("Microsoft YaHei", FontWeight.BOLD, 12));
-        keywordsLabel.setTextFill(Color.web("#0f3460"));
+        keywordsLabel.setTextFill(Color.web("#00d2ff"));
         platformStatusBox.getChildren().add(keywordsLabel);
         
         for (String keyword : platform.getTrendingKeywords()) {
@@ -413,7 +413,7 @@ public class GameUI {
         
         Label labelText = new Label(label + ":");
         labelText.setFont(Font.font("Microsoft YaHei", 12));
-        labelText.setTextFill(Color.web("#dcdcdc"));
+        labelText.setTextFill(Color.web("#e8e8e8"));
         
         Label valueText = new Label(value);
         valueText.setFont(Font.font("Microsoft YaHei", FontWeight.BOLD, 12));
@@ -493,33 +493,58 @@ public class GameUI {
         typeLabel.setFont(Font.font("Microsoft YaHei", 11));
         typeLabel.setTextFill(Color.web(card.getColor()));
         
-        // 消耗
-        Label costLabel = new Label("消耗: " + card.getCost() + " 能量");
+        // 消耗（能量恢复卡牌显示0消耗）
+        Label costLabel;
+        if (card.getType() == com.ecommerce.roguelike.model.CardType.ENERGY_BOOST) {
+            costLabel = new Label("消耗: 0 能量（免费）");
+        } else {
+            costLabel = new Label("消耗: " + card.getCost() + " 能量");
+        }
         costLabel.setFont(Font.font("Microsoft YaHei", 11));
         costLabel.setTextFill(Color.web("#f1c40f"));
         
-        // 流量增益
-        Label flowLabel = new Label("流量: +" + card.getFlowGain());
-        flowLabel.setFont(Font.font("Microsoft YaHei", 11));
-        flowLabel.setTextFill(Color.web("#3498db"));
-        
-        // 转化率
-        Label conversionLabel = new Label("转化率: +" + card.getConversionBoost() + "%");
-        conversionLabel.setFont(Font.font("Microsoft YaHei", 11));
-        conversionLabel.setTextFill(Color.web("#9b59b6"));
-        
-        // 风险等级
-        String riskColor = card.getRiskLevel() < 30 ? "#2ecc71" : 
-                          card.getRiskLevel() < 60 ? "#f39c12" : "#e74c3c";
-        Label riskLabel = new Label("风险: " + card.getRiskLevel() + "/100");
-        riskLabel.setFont(Font.font("Microsoft YaHei", 11));
-        riskLabel.setTextFill(Color.web(riskColor));
-        
-        cardBox.getChildren().addAll(
-            nameLabel, typeLabel, 
-            new Separator(),
-            costLabel, flowLabel, conversionLabel, riskLabel
-        );
+        // 能量恢复卡牌特殊显示
+        if (card.getType() == com.ecommerce.roguelike.model.CardType.ENERGY_BOOST) {
+            // 能量增益
+            Label energyLabel = new Label("能量: +" + card.getEnergyGain());
+            energyLabel.setFont(Font.font("Microsoft YaHei", FontWeight.BOLD, 12));
+            energyLabel.setTextFill(Color.web("#ffd700"));
+            
+            // 说明
+            Label noteLabel = new Label("可超过上限！");
+            noteLabel.setFont(Font.font("Microsoft YaHei", 10));
+            noteLabel.setTextFill(Color.web("#ff6b6b"));
+            
+            cardBox.getChildren().addAll(
+                nameLabel, typeLabel, 
+                new Separator(),
+                costLabel, energyLabel, noteLabel
+            );
+        } else {
+            // 普通卡牌显示
+            // 流量增益
+            Label flowLabel = new Label("流量: +" + card.getFlowGain());
+            flowLabel.setFont(Font.font("Microsoft YaHei", 11));
+            flowLabel.setTextFill(Color.web("#00d2ff"));
+            
+            // 转化率
+            Label conversionLabel = new Label("转化率: +" + card.getConversionBoost() + "%");
+            conversionLabel.setFont(Font.font("Microsoft YaHei", 11));
+            conversionLabel.setTextFill(Color.web("#9b59b6"));
+            
+            // 风险等级
+            String riskColor = card.getRiskLevel() < 30 ? "#2ecc71" : 
+                              card.getRiskLevel() < 60 ? "#f39c12" : "#e74c3c";
+            Label riskLabel = new Label("风险: " + card.getRiskLevel() + "/100");
+            riskLabel.setFont(Font.font("Microsoft YaHei", 11));
+            riskLabel.setTextFill(Color.web(riskColor));
+            
+            cardBox.getChildren().addAll(
+                nameLabel, typeLabel, 
+                new Separator(),
+                costLabel, flowLabel, conversionLabel, riskLabel
+            );
+        }
         
         // 点击事件
         cardBox.setOnMouseClicked(e -> {
@@ -555,15 +580,26 @@ public class GameUI {
         nameLabel.setAlignment(Pos.CENTER);
         nameLabel.setMaxWidth(80);
         
-        Label costLabel = new Label("消耗: " + card.getCost());
+        Label costLabel;
+        if (card.getType() == com.ecommerce.roguelike.model.CardType.ENERGY_BOOST) {
+            costLabel = new Label("消耗: 0（免费）");
+        } else {
+            costLabel = new Label("消耗: " + card.getCost());
+        }
         costLabel.setFont(Font.font("Microsoft YaHei", 10));
         costLabel.setTextFill(Color.web("#f1c40f"));
         
-        Label flowLabel = new Label("流量: +" + card.getFlowGain());
-        flowLabel.setFont(Font.font("Microsoft YaHei", 10));
-        flowLabel.setTextFill(Color.web("#3498db"));
-        
-        cardBox.getChildren().addAll(nameLabel, costLabel, flowLabel);
+        if (card.getType() == com.ecommerce.roguelike.model.CardType.ENERGY_BOOST) {
+            Label energyLabel = new Label("能量: +" + card.getEnergyGain());
+            energyLabel.setFont(Font.font("Microsoft YaHei", 10));
+            energyLabel.setTextFill(Color.web("#ffd700"));
+            cardBox.getChildren().addAll(nameLabel, costLabel, energyLabel);
+        } else {
+            Label flowLabel = new Label("流量: +" + card.getFlowGain());
+            flowLabel.setFont(Font.font("Microsoft YaHei", 10));
+            flowLabel.setTextFill(Color.web("#00d2ff"));
+            cardBox.getChildren().addAll(nameLabel, costLabel, flowLabel);
+        }
         
         return cardBox;
     }
@@ -589,6 +625,8 @@ public class GameUI {
                 return "优惠券";
             case FAN_OPERATION:
                 return "粉丝运营";
+            case ENERGY_BOOST:
+                return "能量恢复";
             default:
                 return "未知";
         }
